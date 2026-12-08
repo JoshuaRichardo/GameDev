@@ -100,7 +100,8 @@ public class TankArmor : MonoBehaviour
         }
         StunTimeRemaining = 0f;
 
-        if (playerMovement != null) playerMovement.enabled = true;
+        // Jangan hidupkan lagi kontrol tank yang sudah hancur
+        if (playerMovement != null && (health == null || !health.IsDead)) playerMovement.enabled = true;
         IsStunned = false;
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TankHealth : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class TankHealth : MonoBehaviour
     public int maxHealth = 100;
     private int currentHealth;
     private bool isDead = false;
+    private bool isPlayerTank = false; // musuh di scene juga tercentang isPlayer, jadi cek komponennya
+
+    public bool IsDead => isDead;
 
     [Header("UI Health Bar")]
     public Healthbar healthBar; 
@@ -30,6 +34,8 @@ public class TankHealth : MonoBehaviour
 
     void Start()
     {
+        isPlayerTank = GetComponent<PlayerTank>() != null;
+
         // TULISAN BARU: Memastikan panel Game Over disembunyikan saat game baru mulai
         if (isPlayer && gameOverPanel != null)
         {
@@ -58,7 +64,9 @@ public class TankHealth : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.K) && !isDead)
+        if (!isPlayerTank) return;
+
+        if (Input.GetKeyDown(KeyCode.K) && !isDead && Time.timeScale > 0f)
         {
             Die();
         }
@@ -136,5 +144,12 @@ public class TankHealth : MonoBehaviour
             SpriteRenderer[] srs = GetComponentsInChildren<SpriteRenderer>();
             foreach (var s in srs) { s.color = Color.black; }
         }
+    }
+
+    public void UlangiLevel()
+    {
+        if (dataGame != null) dataGame.currentHealth = maxHealth;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

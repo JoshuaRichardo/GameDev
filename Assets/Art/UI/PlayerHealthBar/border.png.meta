@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1cac09633c929f542ae1a9ae3b949cd7
+guid: ffa41f6f46e2ea64bbabd6df0d7e07b3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6226927362066179623
-    second: Lone Tiger Healthbar Frame Dead_0
+      213: 1635044370023475632
+    second: image-removebg-preview (5)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -56,7 +56,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -100,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Lone Tiger Healthbar Frame Dead_0
+      name: image-removebg-preview (5)_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 26
-        width: 1749
-        height: 373
+        x: 45
+        y: 108
+        width: 607
+        height: 145
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7266d12b17d7a6650800000000000000
-      internalID: 6226927362066179623
+      spriteID: 0b960431138d0b610800000000000000
+      internalID: 1635044370023475632
       vertices: []
       indices: 
       edges: []
@@ -135,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Lone Tiger Healthbar Frame Dead_0: 6226927362066179623
+      image-removebg-preview (5)_0: 1635044370023475632
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

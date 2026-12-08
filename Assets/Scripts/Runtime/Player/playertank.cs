@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerTank : MonoBehaviour
 {
@@ -36,7 +37,9 @@ public class PlayerTank : MonoBehaviour
     void Start()
     {
         // Mengecek apakah pemain sudah pernah menyentuh checkpoint
-        if (PlayerPrefs.GetInt("HasCheckpoint", 0) == 1)
+        // Checkpoint hanya berlaku di level tempat ia disimpan
+        if (PlayerPrefs.GetInt("HasCheckpoint", 0) == 1 &&
+            PlayerPrefs.GetString("LevelCheckpoint", "") == SceneManager.GetActiveScene().name)
         {
             float spawnX = PlayerPrefs.GetFloat("CheckpointX");
             float spawnY = PlayerPrefs.GetFloat("CheckpointY");

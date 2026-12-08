@@ -1,10 +1,29 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PauseManager : MonoBehaviour
 {
     [Header("Masukkan Panel_MenuPause ke sini")]
-    public GameObject layarMenuPause; 
+    public GameObject layarMenuPause;
+
+    private bool SedangPause => layarMenuPause != null && layarMenuPause.activeSelf;
+
+    void Update()
+    {
+        Keyboard kb = Keyboard.current;
+        if (kb == null) return;
+
+        if (kb.escapeKey.wasPressedThisFrame)
+        {
+            if (SedangPause) FungsiLanjut();
+            else if (Time.timeScale > 0f) FungsiPause(); // abaikan saat layar menang / kalah
+        }
+        else if (SedangPause && kb.rKey.wasPressedThisFrame)
+        {
+            FungsiRestart();
+        }
+    }
 
     public void FungsiPause()
     {
@@ -21,18 +40,33 @@ public class PauseManager : MonoBehaviour
     public void FungsiKeluar()
     {
         Time.timeScale = 1f; // Sangat penting agar waktu normal lagi sebelum keluar
-        Debug.Log("Tombol Exit Ditekan!"); 
-        // Application.Quit(); // Hapus tanda // di depan baris ini kalau game sudah mau di-build/dijadikan .exe
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     public void FungsiRestart()
     {
-        Time.timeScale = 1f; // PENTING: Kembalikan waktu ke normal agar game tidak membeku saat load
-        
-        // Pilihan A: Jika nama scene Stage 1 kamu bernama "SampleScene" (sesuai gambar pertama)
-        SceneManager.LoadScene("SampleScene"); 
+        PlayerTank pemain = FindAnyObjectByType<PlayerTank>();
+        if (pemain != null && pemain.TryGetComponent(out TankHealth darah))
+        {
+            darah.UlangiLevel(); // sekaligus mengisi penuh darah
+            return;
+        }
 
-        // Pilihan B: Jika kamu ingin otomatis reload Scene yang sedang aktif saat itu secara dinamis
-        // SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void OnGUI()
+    {
+        if (!SedangPause) return;
+
+        float skala = Screen.height / 1080f;
+        GUI.matrix = Matrix4x4.Scale(new Vector3(skala, skala, 1f));
+        var gaya = new GUIStyle(GUI.skin.label) { fontSize = 30, alignment = TextAnchor.MiddleCenter };
+        GUI.Label(new Rect(0, 1010, Screen.width / skala, 50), "Esc: lanjut    R: ulangi level", gaya);
     }
 }

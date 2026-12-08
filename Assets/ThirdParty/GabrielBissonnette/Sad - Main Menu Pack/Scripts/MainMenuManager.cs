@@ -249,6 +249,9 @@ namespace GabrielBissonnette.SAD
         {
             for (int i = 0; i < buttons.Length; i++)
             {
+                // Berhenti kalau ada slot kosong (tombol sudah diganti desain sendiri)
+                if (buttons[i] == null || i >= buttonsAnimators.Length || buttonsAnimators[i] == null) return;
+
                 if (buttonsAppearance == Buttons.Rounded)
                 {
                     buttons[i].sprite = buttonRounded;

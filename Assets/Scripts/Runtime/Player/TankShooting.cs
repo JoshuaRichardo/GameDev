@@ -11,6 +11,7 @@ public class TankShooting : MonoBehaviour
     public Transform firePoint;
     public float fireRate = 4f; // Jeda antar tembakan (detik)
     private bool canShoot = true;
+    private float siapTembakPada = 0f;
 
     [Header("Recoil Settings (Realistic)")]
     public Transform tankBody; // TARIK OBJECT 'BODY' KE SINI DI INSPECTOR
@@ -38,7 +39,7 @@ public class TankShooting : MonoBehaviour
 
     void TryShoot()
     {
-        if (canShoot)
+        if (canShoot && Time.timeScale > 0f) // tidak menembak saat pause
         {
             StartCoroutine(ShootRoutine());
         }
@@ -47,6 +48,7 @@ public class TankShooting : MonoBehaviour
     IEnumerator ShootRoutine()
     {
         canShoot = false;
+        siapTembakPada = Time.time + fireRate;
 
         // 1. Munculkan Peluru
         if (bulletPrefab != null && firePoint != null)
@@ -59,7 +61,7 @@ public class TankShooting : MonoBehaviour
                 bulletScript.damage = bulletDamage;
             }
             
-            ParticleSystem mf = Instantiate(muzzleFlash, firePoint.position, firePoint.rotation);
+            ParticleSystem mf = muzzleFlash != null ? Instantiate(muzzleFlash, firePoint.position, firePoint.rotation) : null;
             if (mf != null)
             {
                 var renderer = mf.GetComponent<ParticleSystemRenderer>();
@@ -68,9 +70,10 @@ public class TankShooting : MonoBehaviour
                     renderer.sortingLayerName = "Turet";
                     renderer.sortingOrder = 100; // Tetap 100 agar di atas peluru (90)
                 }
+                Destroy(mf.gameObject, 3f); // supaya efek tidak menumpuk
             }
 
-            ParticleSystem se = Instantiate(smokeEffect, firePoint.position, firePoint.rotation);
+            ParticleSystem se = smokeEffect != null ? Instantiate(smokeEffect, firePoint.position, firePoint.rotation) : null;
             if (se != null)
             {
                 var renderer = se.GetComponent<ParticleSystemRenderer>();
@@ -79,6 +82,7 @@ public class TankShooting : MonoBehaviour
                     renderer.sortingLayerName = "Turet";
                     renderer.sortingOrder = 100;
                 }
+                Destroy(se.gameObject, 3f);
             }
         }
 
@@ -111,23 +115,38 @@ public class TankShooting : MonoBehaviour
             yield break;
         }
 
-        Vector3 startPos = tankBody.position;
+        // Arah mundur berlawanan dengan arah laras
+        Vector3 totalMundur = -firePoint.right * recoilForce;
 
-        // FIX: Menggunakan arah hadap firePoint untuk menentukan arah mundur
-        // transform.right adalah arah "depan" untuk sprite 2D yang menghadap kanan
-        Vector3 recoilDirection = -firePoint.right;
-
-        Vector3 targetPos = startPos + (recoilDirection * recoilForce);
-
+        // Digeser sedikit demi sedikit (bukan ditimpa posisinya), jadi gerakan tank tidak tersendat
         float t = 0;
         while (t < 1)
         {
-            t += Time.deltaTime * recoilSpeed;
-            // Pindahkan badan tank ke arah berlawanan tembakan
-            tankBody.position = Vector3.Lerp(startPos, targetPos, t);
+            float sebelum = t;
+            t = Mathf.Min(1f, t + Time.deltaTime * recoilSpeed);
+            tankBody.position += totalMundur * (t - sebelum);
             yield return null;
         }
 
         //Debug.Log("Recoil Selesai");
+    }
+
+    // Indikator reload kecil di dekat kursor
+    void OnGUI()
+    {
+        if (Time.timeScale <= 0f || Event.current.type != EventType.Repaint) return;
+
+        float sisa = siapTembakPada - Time.time;
+        if (sisa <= 0f) return;
+
+        float progres = 1f - Mathf.Clamp01(sisa / fireRate);
+        Vector2 mouse = Event.current.mousePosition;
+        var bingkai = new Rect(mouse.x - 30, mouse.y + 24, 60, 8);
+
+        GUI.color = new Color(0f, 0f, 0f, 0.7f);
+        GUI.DrawTexture(bingkai, Texture2D.whiteTexture);
+        GUI.color = new Color(1f, 0.65f, 0.1f);
+        GUI.DrawTexture(new Rect(bingkai.x + 1, bingkai.y + 1, (bingkai.width - 2) * progres, bingkai.height - 2), Texture2D.whiteTexture);
+        GUI.color = Color.white;
     }
 }

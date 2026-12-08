@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6febf2802d217d044adcbb946e4ad7ef
+guid: 6dcea57ddb8703b49ba37f01ed50808c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4054570350527116447
-    second: Lone Tiger Main Menu Box_0
+      213: -4364034832326165938
+    second: bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -56,7 +56,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -100,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Lone Tiger Main Menu Box_0
+      name: bg_0
       rect:
         serializedVersion: 2
-        x: 31
-        y: 0
-        width: 793
-        height: 478
+        x: 50
+        y: 154
+        width: 578
+        height: 70
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f94fff3704ab44830800000000000000
-      internalID: 4054570350527116447
+      spriteID: e4a74cf0175df63c0800000000000000
+      internalID: -4364034832326165938
       vertices: []
       indices: 
       edges: []
@@ -135,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Lone Tiger Main Menu Box_0: 4054570350527116447
+      bg_0: -4364034832326165938
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
